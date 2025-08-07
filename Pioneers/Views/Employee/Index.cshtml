@@ -1,0 +1,37 @@
+﻿@using Pioneers.ViewModels
+@model List<DisplayEmployeeViewModel>
+
+@{
+    ViewBag.Title = "Employees";
+    var allPropertyNames = Model.SelectMany(e => e.Properties.Keys).Distinct().ToList();
+}
+
+<h2>Employees</h2>
+<a asp-action="Add" asp-controller="Employee" class="btn btn-outline-primary mb-2">Add Employee</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            @foreach (var propName in allPropertyNames)
+            {
+                <th>@propName</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Code</td>
+                <td>@emp.Name</td>
+                @foreach (var propName in allPropertyNames)
+                {
+                    <td>@(emp.Properties.ContainsKey(propName) ? emp.Properties[propName] : "")</td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+

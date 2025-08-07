@@ -1,0 +1,44 @@
+﻿@model List<Pioneers.Core.Entities.EmployeeProperty>
+
+@{
+    ViewData["Title"] = "Employee Properties";
+}
+
+<h2>Employee Properties</h2>
+<a asp-action="Create" asp-controller="EmployeeProperty" class="btn btn-outline-primary  mb-2">Add Property</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Is Required</th>
+            <th>Options (if Dropdown)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var prop in Model)
+        {
+            <tr>
+                <td>@prop.Name</td>
+                <td>@prop.Type</td>
+                <td>@(prop.IsRequired ? "Yes" : "No")</td>
+                <td>
+                    @if (prop.Type == Pioneers.Core.Entities.PropertyType.Dropdown && prop.Options != null)
+                    {
+                        <ul>
+                            @foreach (var option in prop.Options)
+                            {
+                                <li>@option.Value</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,61 @@
+﻿@using Pioneers.Core.Entities
+@using Pioneers.ViewModels
+@model EmployeeCreateViewModel
+
+@{
+    ViewData["Title"] = "Add Employee";
+}
+
+<h2>Add Employee</h2>
+
+<form asp-action="Add" method="post">
+    <div class="form-group">
+        <label asp-for="Code"></label>
+        <input asp-for="Code" class="form-control" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+
+    @for (int i = 0; i < Model.Properties.Count; i++)
+    {
+        var prop = Model.Properties[i];
+
+        <div class="form-group">
+            <label>@prop.Name</label>
+
+            @switch (prop.Type)
+            {
+                case PropertyType.String:
+                case PropertyType.Integer:
+                    <input name="Properties[@i].Value" class="form-control" />
+                    break;
+
+                case PropertyType.Date:
+                    <input name="Properties[@i].Value" type="date" class="form-control" />
+                    break;
+
+                case PropertyType.Dropdown:
+                    <select name="Properties[@i].Value" class="form-control">
+                        <option value="">-- Select --</option>
+                        @foreach (var option in prop.Options)
+                        {
+                            <option value="@option.Value">@option.Value</option>
+                        }
+                    </select>
+                    break;
+            }
+
+            <input type="hidden" name="Properties[@i].PropertyId" value="@prop.PropertyId" />
+            <input type="hidden" name="Properties[@i].Name" value="@prop.Name" />
+            <input type="hidden" name="Properties[@i].Type" value="@prop.Type" />
+        </div>
+    }
+
+    <button type="submit" class="btn btn-outline-primary mt-2">Save</button>
+</form>
